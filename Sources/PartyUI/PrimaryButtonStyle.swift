@@ -2,16 +2,21 @@ import SwiftUI
 
 public struct PrimaryButtonStyle: PrimitiveButtonStyle {
     var color: Color = .accentColor
-    var shape: Shape
+    var shape: any Shape
     var useFullWidth: Bool
     @Environment(\.isEnabled) private var isEnabled
-    
-    public init(color: Color = .accentColor, foregroundStyle: Color = .accentColor, shape: Shape = .rect(cornerRadius: cornerRad.component), useFullWidth: Bool = true) {
+
+    public init(
+        color: Color = .accentColor,
+        foregroundStyle: Color = .accentColor,
+        shape: any Shape = RoundedRectangle(cornerRadius: cornerRad.component, style: .continuous),
+        useFullWidth: Bool = true
+    ) {
         self.color = color
         self.shape = shape
         self.useFullWidth = useFullWidth
     }
-    
+
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .buttonStyle(.plain)
