@@ -1,0 +1,46 @@
+name: Build Lunarnel IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Archive unsigned app
+        run: |
+          xcodebuild clean archive \
+            -project Lunarnel.xcodeproj \
+            -scheme Lunarnel \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/Lunarnel.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Pack IPA
+        run: |
+          APP_PATH="$RUNNER_TEMP/Lunarnel.xcarchive/Products/Applications/Lunarnel.app"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/"
+          mkdir -p dist
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/Lunarnel-unsigned.ipa" Payload)
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lunarnel-IPA
+          path: dist/Lunarnel-unsigned.ipa
+          if-no-files-found: error
