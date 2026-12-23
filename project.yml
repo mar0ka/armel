@@ -1,0 +1,26 @@
+name: Lunarnel
+options:
+  bundleIdPrefix: com.armel
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  Lunarnel:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_NAME: Lunarnel
+        PRODUCT_BUNDLE_IDENTIFIER: com.armel.lunarnel
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Lunarnel
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Нужен доступ к фото для выбора иконок клавиш пасскода."
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
